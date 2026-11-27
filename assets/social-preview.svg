@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="glow" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0" stop-color="#9b76ff"/>
+      <stop offset="1" stop-color="#66e4ed"/>
+    </linearGradient>
+    <radialGradient id="bg">
+      <stop offset="0" stop-color="#17152d"/>
+      <stop offset="1" stop-color="#090b1a"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <g stroke="#8f7dda" stroke-opacity=".28" fill="none">
+    <path d="m782 106 120 102 154-28 47 141-115 121-178-5-81-135z"/>
+    <path d="m902 208 39 229m115-257-154 28m154-28 47 141m-47-141 27 306m-27-306-115 121m115-121 74 260"/>
+  </g>
+  <g fill="#66e4ed">
+    <circle cx="782" cy="106" r="7"/><circle cx="902" cy="208" r="7"/><circle cx="1056" cy="180" r="7"/>
+    <circle cx="1103" cy="321" r="7"/><circle cx="988" cy="442" r="7"/><circle cx="810" cy="437" r="7"/>
+  </g>
+  <text x="84" y="170" fill="#66e4ed" font-family="monospace" font-size="18" letter-spacing="3">COMPUTER SCIENCE GRADUATE · BENGALURU</text>
+  <text x="80" y="310" fill="#f5f4f2" font-family="Arial, sans-serif" font-size="100" font-weight="700">Hi, I’m Akshita.</text>
+  <text x="86" y="382" fill="url(#glow)" font-family="Arial, sans-serif" font-size="38">Python · Machine Learning · IoT</text>
+  <text x="86" y="512" fill="#a7abc0" font-family="monospace" font-size="17">PROJECTS / LEARNING / BUILDING</text>
+</svg>
