@@ -3,12 +3,12 @@
   const skillGroups = [
     { title: "Languages", skills: ["Python", "Java", "C", "C++", "JavaScript"] },
     { title: "Python libraries", skills: ["Pandas", "NumPy", "TensorFlow", "Keras", "OpenCV"] },
-    { title: "ML / AI", skills: ["Machine Learning", "Deep Learning", "CNN", "Image Processing", "Model Evaluation"] },
+    { title: "ML / AI", skills: ["Machine Learning", "Deep Learning", "CNN", "Image Processing", "Model Evaluation", "Gemini API"] },
     { title: "Databases", skills: ["SQL", "MySQL (queries, joins, aggregations, data extraction and validation)"] },
-    { title: "Web", skills: ["React", "Chart.js", "Node.js", "Express", "Server-Sent Events", "Full-Stack Web Development Fundamentals"] },
+    { title: "Web", skills: ["React", "Chart.js", "Node.js", "Express", "Server-Sent Events", "Streamlit", "Full-Stack Web Development Fundamentals"] },
     { title: "Core CS", skills: ["DSA", "OOP", "Operating Systems", "DBMS", "Computer Networks", "IoT Systems"] },
     { title: "Embedded", skills: ["Ultrasonic and moisture sensor integration"] },
-    { title: "Tools", skills: ["Git", "GitHub", "VS Code", "Jupyter Notebook", "MS Office"] }
+    { title: "Tools", skills: ["Git", "GitHub", "VS Code", "Jupyter Notebook", "MS Office", "AI-assisted development"] }
   ];
   const linkedSkills = [...new Set(projectData.flatMap((project) => project.skills))];
   const skillProjectMap = new Map(linkedSkills.map((skill) => [
@@ -30,6 +30,13 @@
   })[character]);
 
   const renderProjectVisual = (project) => {
+    if (project.id === "launchbrief") {
+      return `<div class="diagram-flow" aria-hidden="true">
+        <span class="flow-node">Idea + audience</span><span class="flow-connector"></span>
+        <span class="flow-node">Gemini API</span><span class="flow-connector"></span>
+        <span class="flow-node">Editable brief</span>
+      </div><span class="project-visual-note">VALIDATED · MARKDOWN</span>`;
+    }
     if (project.id === "invar") {
       return `<div class="mini-chart" aria-hidden="true">
         <div class="chart-col"><div class="chart-bar" style="height:62%"></div><span>CPU</span></div>
@@ -51,6 +58,10 @@
     </div><span class="project-visual-note">TWO SENSOR FLOWS</span>`;
   };
 
+  const projectCodeLink = (project) => project.github
+    ? `<a class="text-button project-code-link" href="${escapeHtml(project.github)}" target="_blank" rel="noopener noreferrer">View code <span aria-hidden="true">↗</span></a>`
+    : "";
+
   const renderProjects = () => {
     projectList.innerHTML = projectData.map((project) => `
       <article class="project-card" id="project-${escapeHtml(project.id)}" data-project-id="${escapeHtml(project.id)}">
@@ -59,7 +70,10 @@
           <h3>${escapeHtml(project.title)}</h3>
           <p>${escapeHtml(project.short)}</p>
           <ul class="tech-list" aria-label="Technologies">${project.tech.map((item) => `<li>${escapeHtml(item)}</li>`).join("")}</ul>
-          <button class="text-button project-open" type="button" data-project-id="${escapeHtml(project.id)}" aria-haspopup="dialog">Explore project <span aria-hidden="true">→</span></button>
+          <div class="project-card-actions">
+            <button class="text-button project-open" type="button" data-project-id="${escapeHtml(project.id)}" aria-haspopup="dialog">Explore project <span aria-hidden="true">→</span></button>
+            ${projectCodeLink(project)}
+          </div>
         </div>
         <div class="project-card-visual" aria-hidden="true">${renderProjectVisual(project)}</div>
       </article>
@@ -83,15 +97,20 @@
     center.style.cssText = "position:absolute;z-index:0;left:50%;top:50%;transform:translate(-50%,-50%);color:rgba(203,196,230,.45);font:10px var(--mono);letter-spacing:.15em";
     skillGraph.append(center);
     linkedSkills.forEach((skill, index) => {
-      const angle = -Math.PI / 2 + (2 * Math.PI * index / linkedSkills.length);
+      const skillsPerRing = 6;
+      const ring = Math.floor(index / skillsPerRing);
+      const positionInRing = index % skillsPerRing;
+      const angle = -Math.PI / 2 + (2 * Math.PI * (positionInRing + (ring % 2) / 2) / skillsPerRing);
+      const radiusX = [37, 29, 20][ring] || 14;
+      const radiusY = [41, 31, 20][ring] || 14;
       const node = document.createElement("button");
       node.type = "button";
       node.className = "skill-node is-linked";
       node.dataset.skill = skill;
       node.textContent = skill;
       node.setAttribute("aria-label", `${skill}; highlights ${skillProjectMap.get(skill).map((id) => projectData.find((project) => project.id === id).title).join(", ")}`);
-      node.style.left = `${50 + Math.cos(angle) * 32}%`;
-      node.style.top = `${50 + Math.sin(angle) * 37}%`;
+      node.style.left = `${50 + Math.cos(angle) * radiusX}%`;
+      node.style.top = `${50 + Math.sin(angle) * radiusY}%`;
       node.style.transform = "translate(-50%, -50%)";
       skillGraph.append(node);
     });
@@ -144,6 +163,19 @@
   };
 
   const renderProjectDetails = (project) => {
+    if (project.id === "launchbrief") {
+      return `
+        ${detailBlock("Problem addressed", `<p>${escapeHtml(project.problem)}</p>`)}
+        ${detailBlock("Brief contents", bulletList(project.briefSections))}
+        ${detailBlock("How it works", flowList(project.flow))}
+        ${detailBlock("Features", bulletList(project.features))}
+        ${detailBlock("Testing and prompt iteration", `<p>${escapeHtml(project.testing)}</p><p>${escapeHtml(project.promptIteration)}</p>`)}
+        ${detailBlock("Tools", `<p>${project.tech.map(escapeHtml).join(" · ")}</p>`)}
+        ${detailBlock("Limitations", `<p>${escapeHtml(project.limitation)}</p>`)}
+        ${detailBlock("Development note", `<p>${escapeHtml(project.developmentNote)}</p>`)}
+        ${detailBlock("Source code", projectCodeLink(project))}
+      `;
+    }
     if (project.id === "invar") return renderInvarDetails(project);
     if (project.id === "retinopathy") {
       return `
