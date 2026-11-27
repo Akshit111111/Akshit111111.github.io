@@ -17,6 +17,8 @@
     <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
     <link rel="stylesheet" href="style.css">
     <script src="projects.js" defer></script>
+    <script src="chatbot-data.js" defer></script>
+    <script src="chatbot.js" defer></script>
     <script src="script.js" defer></script>
   </head>
   <body>
@@ -126,6 +128,29 @@
         <footer class="site-footer"><a class="wordmark footer-mark" href="#about"><span class="wordmark-mark">A</span><span>AKSHITA<span class="wordmark-dot">.</span></span></a><span>Designed around curiosity & connections.</span><a href="#about">Back to top ↑</a></footer>
       </section>
     </main>
+
+    <div class="chatbot">
+      <section class="chat-panel" id="chat-panel" aria-labelledby="chat-title" hidden>
+        <header class="chat-header">
+          <div>
+            <h2 id="chat-title">Ask About Akshita</h2>
+            <p>Guided portfolio assistant</p>
+          </div>
+          <button class="chat-close" id="chat-close" type="button" aria-label="Close chat">×</button>
+        </header>
+        <div class="chat-messages" id="chat-messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+        <form class="chat-form" id="chat-form">
+          <label class="visually-hidden" for="chat-input">Ask a question about Akshita’s portfolio</label>
+          <input id="chat-input" name="question" type="text" autocomplete="off" placeholder="Ask a question…" aria-describedby="chat-hint">
+          <button class="chat-send" type="submit">Send</button>
+          <span class="visually-hidden" id="chat-hint">Questions are answered using information on this portfolio.</span>
+        </form>
+      </section>
+      <button class="chat-launcher" id="chat-launcher" type="button" aria-expanded="false" aria-controls="chat-panel">
+        <span class="chat-launcher-icon" aria-hidden="true">?</span>
+        <span>Ask About Akshita</span>
+      </button>
+    </div>
 
     <dialog class="project-dialog" id="project-dialog" aria-labelledby="dialog-title">
       <div class="dialog-shell">
